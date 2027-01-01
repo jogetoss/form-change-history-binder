@@ -95,3 +95,6 @@ layout if adding tests.
 - This plugin is one of many independent plugins under the `jogetoss` GitHub org that share the same
   single-plugin-per-repo, Felix-bundle Maven layout — don't assume shared build tooling beyond
   `pom.xml` in this repo.
+- `demo/ChangeHistoryDemo.jwa` is a sample app for testing this plugin by hand. Regenerate it with
+  `python3 demo/build_demo_app.py`; it is not part of the Maven build.
+- Summary values go through `StringUtil.stripHtmlRelaxed`, because summaries are shown as HTML. Don't remove it.

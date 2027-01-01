@@ -26,6 +26,7 @@ import org.joget.apps.form.service.FormUtil;
 import org.joget.apps.form.lib.Grid;
 import org.joget.apps.form.lib.WorkflowFormBinder;
 import org.joget.commons.util.LogUtil;
+import org.joget.commons.util.StringUtil;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -51,7 +52,7 @@ public class FormChangeHistoryBinder extends WorkflowFormBinder {
 
     @Override
     public String getVersion() {
-        return "8.0.0";
+        return "8.0.1";
     }
 
     @Override
@@ -658,7 +659,8 @@ public class FormChangeHistoryBinder extends WorkflowFormBinder {
             String rendered = loopBlock;
             for (Iterator it = fieldDiff.keys(); it.hasNext();) {
                 String key = (String) it.next();
-                rendered = rendered.replace("{" + key + "}", fieldDiff.optString(key, ""));
+                //the summary is shown as HTML: keep formatting (e.g. rich text), drop scripts typed into a field
+                rendered = rendered.replace("{" + key + "}", StringUtil.stripHtmlRelaxed(fieldDiff.optString(key, "")));
             }
             //strip placeholders that had no matching key in this entry (e.g. ID placeholders on non-lookup fields)
             rendered = rendered.replaceAll("\\{[a-zA-Z0-9_]+\\}", "");

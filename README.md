@@ -23,12 +23,18 @@ Their changes are ordinary entries, so a summary template shows them without ext
 | Subform field changed | Address: City | Rome | Oslo |
 
 * Give each grid a label, otherwise its ID is shown.
+* A changed cell with options (e.g. a select box) keeps both the label and the ID. An added or deleted row keeps the labels only.
+* Scripts are removed from values in the summary. The JSON and text columns keep values exactly as entered, so escape them wherever you show them as HTML.
 * The template can also use `{rowAction}` (`added`, `changed` or `deleted`) and `{rowID}`.
 * Moving rows is not recorded.
 * A grid needs a load binder as well as a store binder, or there is nothing to compare with.
 * Not recorded: a grid or subform inside a grid row, fields in a section with its own store binder, and a file replaced by one with the same name.
 
 It started from [form-store-binder-audit-trail](https://github.com/jogetoss/form-store-binder-audit-trail) and is a separate plugin: both can be installed side by side.
+
+## Demo app
+
+[`demo/`](demo/README.md) has a purchase order app you can import to try grid, subform and field changes.
 
 # Getting Help
 
