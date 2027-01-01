@@ -1,0 +1,115 @@
+[
+   {
+      "title":"@@FormChangeHistoryBinder.config@@",
+      "properties":[
+         {
+            "name": "formDefId",
+            "label": "@@FormChangeHistoryBinder.formDefId@@",
+            "type": "selectbox",
+            "options_ajax": "[CONTEXT_PATH]/web/json/console/app[APP_PATH]/forms/options",
+            "required": "True"
+         },
+         {
+            "name": "auditTrailFormId",
+            "label": "@@FormChangeHistoryBinder.auditTrailForm@@",
+            "type": "selectbox",
+            "options_ajax": "[CONTEXT_PATH]/web/json/console/app[APP_PATH]/forms/options",
+            "required": "True"
+         },
+         {
+            "name": "jsonDataField",
+            "label": "@@FormChangeHistoryBinder.jsonDataField@@",
+            "type" : "selectbox",
+            "required": "True",
+            "options_ajax_on_change" : "formDefId:auditTrailFormId",
+            "options_ajax" : "[CONTEXT_PATH]/web/json/console/app[APP_PATH]/form/columns/options"
+         },
+         {
+            "name": "textualDataField",
+            "label": "@@FormChangeHistoryBinder.textualDataField@@",
+            "description": "@@FormChangeHistoryBinder.textualDataFieldDescription@@",
+            "type": "selectbox",
+            "options_ajax_on_change" : "formDefId:auditTrailFormId",
+            "options_ajax" : "[CONTEXT_PATH]/web/json/console/app[APP_PATH]/form/columns/options"
+         },
+         {
+            "name": "summaryField",
+            "label": "@@FormChangeHistoryBinder.summaryField@@",
+            "description": "@@FormChangeHistoryBinder.summaryFieldDescription@@",
+            "type" : "selectbox",
+            "options_ajax_on_change" : "formDefId:auditTrailFormId",
+            "options_ajax" : "[CONTEXT_PATH]/web/json/console/app[APP_PATH]/form/columns/options"
+         },
+         {
+            "label" : "@@FormChangeHistoryBinder.summaryTemplate@@",
+            "type" : "header",
+            "description" : "@@FormChangeHistoryBinder.summaryTemplateDescription@@"
+         },
+         {
+            "name": "summaryTemplate",
+            "label": "@@FormChangeHistoryBinder.summaryTemplate@@",
+            "type": "codeeditor",
+            "mode": "html",
+            "value": "<b>#currentUser.fullName#</b> updated:-\n<foreach>\n<br/><b>{fieldLabel}</b> to \"{afterContentValue}\" from \"{beforeContentValue}\".\n</foreach>"
+         },
+         {
+            "label" : "@@FormChangeHistoryBinder.config.header@@",
+            "type" : "header"
+         },
+         {
+            "name": "fieldMappings",
+            "label": "@@FormChangeHistoryBinder.fieldMappings@@",
+            "description": "@@FormChangeHistoryBinder.fieldMappingsDescription@@",
+            "type": "grid",
+            "columns": [
+               {
+                  "key": "from",
+                  "label": "@@FormChangeHistoryBinder.fieldMappingsFrom@@"
+               },
+               {
+                  "key": "to",
+                  "label": "@@FormChangeHistoryBinder.fieldMappingsTo@@"
+               }
+            ]
+         },
+         {
+            "name": "fieldValues",
+            "label": "@@FormChangeHistoryBinder.fieldValues@@",
+            "description": "@@FormChangeHistoryBinder.fieldValuesDescription@@",
+            "type": "grid",
+            "columns": [
+               {
+                  "key": "field",
+                  "label": "@@FormChangeHistoryBinder.fieldValuesField@@"
+               },
+               {
+                  "key": "value",
+                  "label": "@@FormChangeHistoryBinder.fieldValuesValue@@"
+               }
+            ]
+         },
+         {
+            "name": "foreignKey",
+            "label": "@@FormChangeHistoryBinder.foreignKey@@",
+            "description": "@@FormChangeHistoryBinder.foreignKeyDescription@@",
+            "type": "selectbox",
+            "required": "True",
+            "options_ajax_on_change" : "formDefId:auditTrailFormId",
+            "options_ajax" : "[CONTEXT_PATH]/web/json/console/app[APP_PATH]/form/columns/options"
+         },
+         {
+            "name": "tracksEverything",
+            "label": "@@FormChangeHistoryBinder.tracksEverything@@",
+            "description": "@@FormChangeHistoryBinder.tracksEverythingDescription@@",
+            "type": "checkbox",
+            "value": "true",
+            "options": [
+               {
+                  "value": "true",
+                  "label": ""
+               }
+            ]
+         }
+      ]
+   }
+]
